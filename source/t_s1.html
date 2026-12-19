@@ -1,0 +1,125 @@
+<!-- ============ 1 TITLE ============ -->
+<section class="slide" data-ch="Ch. 1" data-label="Title" data-c="teal">
+ <div style="position:absolute;left:78px;top:150px;width:900px">
+  <div class="kicker" style="font-size:14px">Sultan Qaboos University · College of Engineering · Dept. of Electrical and Computer Engineering</div>
+  <h1 class="rise" style="font-size:86px;line-height:1.02;margin:26px 0 0;font-weight:800;letter-spacing:-.02em">Smart Solar<br><span class="grad">Street Lighting</span></h1>
+  <p class="rise" style="--d:.25s;font-size:25px;color:#c9d8e6;margin:22px 0 0;max-width:760px;line-height:1.4">A solar street light with adaptive dimming and remote status monitoring, sized for Oman's heat and dust</p>
+  <p style="font-size:16px;color:var(--muted);margin:16px 0 0">ECCE4010 Engineering Design and Professional Ethics · Team 1 · Academic year 2026–2027</p>
+  <div class="rise" style="--d:.45s;display:flex;gap:14px;margin-top:40px">
+   <div class="card" style="padding:14px 18px;width:286px"><div style="display:flex;gap:12px;align-items:center"><div class="icb" style="width:38px;height:38px;border-radius:50%;font-weight:800">1</div><div><div style="font-weight:700;font-size:17px">Shahad Al Rubkhi</div><div class="t-m" style="font-size:13px">143966 · Team leader</div></div></div></div>
+   <div class="card" style="padding:14px 18px;width:286px"><div style="display:flex;gap:12px;align-items:center"><div class="icb y" style="width:38px;height:38px;border-radius:50%;font-weight:800">2</div><div><div style="font-weight:700;font-size:17px">Hawa Bahashwan</div><div class="t-m" style="font-size:13px">153151</div></div></div></div>
+   <div class="card" style="padding:14px 18px;width:286px"><div style="display:flex;gap:12px;align-items:center"><div class="icb p" style="width:38px;height:38px;border-radius:50%;font-weight:800">3</div><div><div style="font-weight:700;font-size:17px">Kholod Al Batrani</div><div class="t-m" style="font-size:13px">146870</div></div></div></div>
+  </div>
+  <div style="margin-top:24px;font-size:17px;display:flex;align-items:center;gap:10px"><svg class="ic t-y"><use href="#i-target"/></svg><span class="t-m">Supervisor:</span> <b>El Manaa Brhoumi</b></div>
+ </div>
+ <!-- illustration -->
+ <svg style="position:absolute;right:40px;top:70px" width="560" height="720" viewBox="0 0 560 720">
+  <defs><radialGradient id="cone" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#f6c945" stop-opacity=".55"/><stop offset="1" stop-color="#f6c945" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pnl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4f7a"/><stop offset="1" stop-color="#0f2f4d"/></linearGradient></defs>
+  <g opacity=".5" fill="#cfe3f5"><circle cx="60" cy="60" r="1.6"/><circle cx="150" cy="130" r="1.2"/><circle cx="470" cy="40" r="1.5"/><circle cx="520" cy="190" r="1.1"/><circle cx="90" cy="240" r="1.2"/><circle cx="380" cy="110" r="1"/></g>
+  <path d="M440 70a46 46 0 1 0 40 70 38 38 0 0 1-40-70z" fill="#f6c945" opacity=".85"/>
+  <polygon points="300,250 120,660 470,660" fill="url(#cone)" style="animation:glow 4s ease-in-out infinite"/>
+  <rect x="268" y="180" width="12" height="490" rx="3" fill="#7f97ad"/>
+  <path d="M274 210 Q274 200 290 200 L328 200" stroke="#7f97ad" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <rect x="296" y="236" width="44" height="12" rx="4" fill="#e8eef4"/><rect x="298" y="246" width="40" height="5" rx="2" fill="#f6c945"/>
+  <path d="M290 200 L320 240" stroke="#7f97ad" stroke-width="6" stroke-linecap="round"/>
+  <g transform="translate(160 120) rotate(-22)"><rect x="0" y="0" width="140" height="80" rx="5" fill="url(#pnl)" stroke="#5aa9e6" stroke-width="2"/><path d="M35 0v80M70 0v80M105 0v80M0 27h140M0 54h140" stroke="#5aa9e6" stroke-opacity=".5" stroke-width="1.2"/></g>
+  <path d="M255 196 L274 196" stroke="#7f97ad" stroke-width="6"/>
+  <rect x="246" y="420" width="56" height="70" rx="6" fill="#123049" stroke="#2dd4bf" stroke-width="2"/><path d="M262 434h24M262 446h24" stroke="#2dd4bf" stroke-width="2"/><text x="274" y="476" text-anchor="middle" fill="#2dd4bf" font-size="13" font-weight="700">BAT</text>
+  <g stroke="#2dd4bf" fill="none" stroke-width="2" opacity=".85"><path d="M232 290a22 22 0 0 1 0 30"/><path d="M222 282a34 34 0 0 1 0 46"/></g><circle cx="244" cy="305" r="5" fill="#2dd4bf"/>
+  <rect x="0" y="662" width="560" height="58" fill="#0d1f30"/><path d="M20 690h70M150 690h70M280 690h70M410 690h70" stroke="#f6c945" stroke-opacity=".5" stroke-width="4"/>
+ </svg>
+ <aside class="notes"><span class="who">Shahad (≈40 s).</span> Good morning. We are Team 1 and our project is a Smart Solar Street Lighting System, supervised by Dr El Manaa Brhoumi. I am Shahad, the team leader. I will introduce the problem and our objectives. Hawa will then take you through the requirements and the system design, and Kholod will present the modeling, the economics and the ethics. I will close with our findings. Our goal in one sentence: a street light that runs on the sun, dims when the road is empty, and tells the maintenance crew how it is doing.</aside>
+</section>
+
+<!-- ============ 2 PROBLEM ============ -->
+<section class="slide" data-ch="Ch. 1" data-label="Problem" data-c="teal">
+ <div class="kicker">Chapter 1 · Project introduction and background</div>
+ <h2>The problem: lights burn fossil fuel for empty roads</h2>
+ <div class="body">
+  <div class="card" style="position:absolute;left:0;top:0;width:740px;height:510px;padding:22px 26px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18px">One night on a rural road</b><span class="t-m" style="font-size:13px">illustrative shape, not measured data</span></div>
+   <svg width="690" height="450" viewBox="0 0 690 450" style="margin-top:6px">
+    {{P2_GRID}}
+    <path d="{{P2_LAMP}}" class="draw" pathLength="1" fill="none" stroke="#f6c945" stroke-width="3.5"/>
+    <path d="{{P2_TRAFFIC}}" class="draw" pathLength="1" style="--d:.6s" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+    <path d="{{P2_WASTE}}" fill="#f2648f" opacity=".16" class="fade" style="--d:1.6s"/>
+    <text x="560" y="{{P2_LAMPY}}" fill="#f6c945" font-size="15" font-weight="700" dy="-10" text-anchor="end">Lamp output: 100 % all night</text>
+    <text x="420" y="300" fill="#2dd4bf" font-size="15" font-weight="700">Traffic on the road</text>
+    <text x="300" y="200" fill="#f2648f" font-size="17" font-weight="750" class="fade" style="--d:1.8s">Energy spent on an empty road</text>
+   </svg>
+  </div>
+  <div style="position:absolute;left:770px;right:0;top:0;display:flex;flex-direction:column;gap:16px">
+   <div class="card rise" style="--d:.2s;display:flex;gap:16px;align-items:center"><div class="icb p"><svg class="ic"><use href="#i-factory"/></svg></div><div><b style="font-size:19px">Fossil-fuel electricity</b><div class="t-m" style="font-size:15px;margin-top:3px">Oman's grid runs mainly on natural gas, so every lit kilowatt-hour adds emissions</div></div></div>
+   <div class="card rise" style="--d:.35s;display:flex;gap:16px;align-items:center"><div class="icb y"><svg class="ic"><use href="#i-moon"/></svg></div><div><b style="font-size:19px">Full brightness all night</b><div class="t-m" style="font-size:15px;margin-top:3px">Conventional lights stay at 100 % even when no car or pedestrian passes</div></div></div>
+   <div class="card rise" style="--d:.5s;display:flex;gap:16px;align-items:center"><div class="icb"><svg class="ic"><use href="#i-cable"/></svg></div><div><b style="font-size:19px">Costly cables in rural areas</b><div class="t-m" style="font-size:15px;margin-top:3px">Long cable runs make grid lighting expensive to install and maintain far from the network</div></div></div>
+   <div class="card rise" style="--d:.65s;display:flex;gap:16px;align-items:center"><div class="icb g"><svg class="ic"><use href="#i-flag"/></svg></div><div><b style="font-size:19px">Against Oman Vision 2040 [3]</b><div class="t-m" style="font-size:15px;margin-top:3px">The national vision calls for renewables; MTCIT has asked for solar street-lighting proposals for main roads [17]</div></div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:22px;font-size:19px"><b class="t-y">Problem:</b> street lighting wastes fossil-fuel energy on empty roads and is <b class="t-p">costly to extend</b> to rural areas.</div>
+  <div class="fn">Source: final team problem statement, Part 2 (2.3.2). [3] Oman Vision 2040, 2020. [17] Zawya, MTCIT expression of interest for solar street lighting.</div>
+ </div>
+ <aside class="notes"><span class="who">Shahad (≈45 s).</span> Street lighting is basic infrastructure in Oman's cities and villages, but it has three problems. First, the grid is fed mostly by natural gas, so lighting adds emissions. Second, lights run at full brightness all night, even at 2 a.m. when the road is empty. The chart shows that idea: the yellow line stays at 100 percent while traffic drops, and the pink area is wasted energy. It is an illustrative shape, not measured data. Third, in rural areas long cables make grid lighting expensive. All of this conflicts with Oman Vision 2040.</aside>
+</section>
+
+<!-- ============ 3 OBJECTIVES ============ -->
+<section class="slide" data-ch="Ch. 1" data-label="Objectives" data-c="teal">
+ <div class="kicker">Chapter 1 · Project introduction and background</div>
+ <h2>Objectives and scope</h2>
+ <div class="body">
+  <svg width="1444" height="250" viewBox="0 0 1444 250" style="position:absolute;left:0;top:0">
+   <path d="M90 120 C 250 40, 360 200, 470 120 S 690 40, 722 120 S 920 200, 980 120 S 1210 40, 1354 120" class="draw" pathLength="1" fill="none" stroke="#2dd4bf" stroke-opacity=".5" stroke-width="2" stroke-dasharray="1"/>
+  </svg>
+  <div style="position:absolute;left:0;right:0;top:40px;display:flex;justify-content:space-between;padding:0 10px">
+   {{OBJ}}
+  </div>
+  <div style="position:absolute;left:0;top:300px;width:900px;height:300px;border:1.5px dashed rgba(45,212,191,.55);border-radius:18px;padding:18px 22px">
+   <div class="t-teal" style="font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px"><svg class="ic"><use href="#i-check"/></svg>In scope</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+    <div class="card" style="padding:16px 18px;font-size:17px;background:rgba(45,212,191,.08)">Needs, requirements and concept selection</div>
+    <div class="card" style="padding:16px 18px;font-size:17px;background:rgba(45,212,191,.08)">Sizing of panel, battery and lamp</div>
+    <div class="card" style="padding:16px 18px;font-size:17px;background:rgba(45,212,191,.08)">Dimming and status-reporting control logic</div>
+    <div class="card" style="padding:16px 18px;font-size:17px;background:rgba(45,212,191,.08)">24-hour energy simulation</div>
+    <div class="card" style="padding:16px 18px;font-size:17px;background:rgba(45,212,191,.08)">Cost, ethics and standards analysis</div>
+    <div class="card" style="padding:16px 18px;font-size:17px;background:rgba(45,212,191,.08)">Small-scale prototype <span class="t-m" style="font-size:13.5px">(Part 3, 3.2.3)</span></div>
+   </div>
+  </div>
+  <div style="position:absolute;left:940px;right:0;top:300px;height:300px;border:1.5px dashed rgba(242,100,143,.45);border-radius:18px;padding:18px 22px">
+   <div class="t-p" style="font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px"><svg class="ic"><use href="#i-x"/></svg>Out of scope</div>
+   <div style="display:flex;flex-direction:column;gap:18px;margin-top:20px;font-size:17px;color:var(--muted)">
+    <div style="text-decoration:line-through;text-decoration-color:rgba(242,100,143,.7)">Full-size pole installation on a public road</div>
+    <div style="text-decoration:line-through;text-decoration-color:rgba(242,100,143,.7)">City-wide lighting network software</div>
+    <div style="text-decoration:line-through;text-decoration-color:rgba(242,100,143,.7)">Feeding energy back to the grid</div>
+    <div style="text-decoration:line-through;text-decoration-color:rgba(242,100,143,.7)">Camera-based detection</div>
+   </div>
+  </div>
+ </div>
+ <aside class="notes"><span class="who">Shahad (≈40 s).</span> We set five objectives. Identify what the stakeholders need. Size the panel and battery for Oman's heat and dust, not for laboratory conditions. Cut lamp energy by at least 30 percent with adaptive dimming. Report the light's status remotely. And check cost, ethics and standards. Inside our scope are the design, the sizing, the control logic, a 24-hour simulation and the cost and ethics analysis. A small prototype is planned but still to be confirmed with our supervisor. A full-size installation and city-wide software are outside the scope of this course.</aside>
+</section>
+
+<!-- ============ 4 BACKGROUND ============ -->
+<section class="slide" data-ch="Ch. 1" data-label="Background" data-c="teal">
+ <div class="kicker">Chapter 1 · Project introduction and background</div>
+ <h2>What the literature warns about Oman's climate</h2>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:470px">
+   <div class="card" style="padding:20px 22px">
+    <div style="display:flex;gap:12px;align-items:center"><div class="icb y"><svg class="ic"><use href="#i-therm"/></svg></div><div><b style="font-size:19px">Heat lowers PV output</b><div class="t-m" style="font-size:13.5px">−0.41 % per °C, module measured in Muscat [4][5]</div></div></div>
+    <svg width="420" height="270" viewBox="0 0 420 270" style="margin-top:14px">{{P4_PV}}</svg>
+    <div style="font-size:15px;margin-top:4px">Summer cell average ≈ <b class="t-y">{{TC_SUMMER}} °C → −{{TL_SUMMER}} %</b>; at peak ≈ {{TC_PEAK}} °C → −{{TEMP_LOSS}} % [9]</div>
+   </div>
+   <div class="card" style="padding:20px 22px">
+    <div style="display:flex;gap:12px;align-items:center"><div class="icb"><svg class="ic"><use href="#i-dust"/></svg></div><div><b style="font-size:19px">Dust cuts energy yield</b><div class="t-m" style="font-size:13.5px">measured on a 2 MW plant in Muscat [5]</div></div></div>
+    <svg width="420" height="270" viewBox="0 0 420 270" style="margin-top:14px">{{P4_DUST}}</svg>
+    <div style="font-size:15px;margin-top:4px">Cleaning every 3 weeks ≈ <b class="t-teal">8 % average loss</b>; we design with 10 %.</div>
+   </div>
+   <div class="card" style="padding:20px 22px">
+    <div style="display:flex;gap:12px;align-items:center"><div class="icb p"><svg class="ic"><use href="#i-bat"/></svg></div><div><b style="font-size:19px">Heat ages batteries</b><div class="t-m" style="font-size:13.5px">heat speeds up Li-ion ageing [6][16]</div></div></div>
+    <svg width="420" height="270" viewBox="0 0 420 270" style="margin-top:14px">{{P4_BAT}}</svg>
+    <div style="font-size:15px;margin-top:4px">LiFePO4 charges only at <b class="t-p">5–50 °C</b> [7]. "Life halves per +10 °C" is a lead-acid rule, so we do not use it.</div>
+   </div>
+  </div>
+  <div class="card" style="position:absolute;left:0;right:0;top:492px;padding:14px 22px;display:flex;align-items:center;gap:14px;background:rgba(246,201,69,.07);border-color:rgba(246,201,69,.35)"><svg class="ic t-y"><use href="#i-target"/></svg><span style="font-size:19px"><b>Design lesson:</b> size the power stage for the hot, dusty worst case, not for the rating on the label.</span></div>
+  <div class="fn">[4] Skoplaki &amp; Palyvos, Solar Energy, 2009. [5] Al Siyabi et al., Energies 14(3):659, 2021. [6] Vetter et al., J. Power Sources, 2005. [7] Victron LiFePO4 Smart datasheet. [9] PVGIS-SARAH3, Muscat 2005–2023. [16] Schimpe et al., J. Electrochem. Soc., 2018.</div>
+ </div>
+ <aside class="notes"><span class="who">Shahad (≈45 s).</span> Before designing, we checked what the literature says about our climate. Skoplaki and Palyvos show that silicon panels lose about 0.4 percent of power per degree above 25. On an Omani summer day the cell can reach 70 degrees, which means about 18 percent less power. Dust builds up between cleanings and cuts the yield further; we assume 10 percent. And Vetter and colleagues show that heat speeds up battery ageing. So our lesson is: design for the hot, dusty worst case. <b>Hand-off:</b> Hawa will now show how we turned the stakeholders' needs into requirements.</aside>
+</section>

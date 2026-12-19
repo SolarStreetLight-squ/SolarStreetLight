@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Solar Street Lighting · ECCE4010 Team 1</title>
+<style>
+:root{--teal:#2dd4bf;--teal2:#14b8a6;--yellow:#f6c945;--pink:#f2648f;--green:#4ade80;--blue:#60a5fa;--text:#e9f1f8;--muted:#94abc0;--dim:#6b8299;--card:rgba(22,48,74,.62);--card2:rgba(30,62,92,.55);--line:rgba(130,180,220,.18);--barH:84px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050d18;color:var(--text);font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--teal),var(--yellow));transition:width .45s ease;z-index:30}
+#stage{position:fixed;left:0;right:0;top:0;bottom:var(--barH);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1600px;height:900px;position:relative;flex:none;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:54px 78px 0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;overflow:hidden;
+ background:radial-gradient(900px 500px at 88% -10%,rgba(45,212,191,.10),transparent 60%),radial-gradient(700px 500px at -5% 110%,rgba(246,201,69,.05),transparent 60%),linear-gradient(158deg,#0b1b2e 0%,#0f2a43 58%,#0a2034 100%)}
+.slide.active{opacity:1;visibility:visible}
+.kicker{font-size:16px;letter-spacing:.17em;color:var(--teal);text-transform:uppercase;font-weight:650}
+h2{font-size:46px;line-height:1.1;margin:10px 0 0;font-weight:750;letter-spacing:-.01em}
+.body{position:absolute;left:78px;right:78px;top:172px;bottom:82px}
+.footer{position:absolute;left:78px;right:78px;bottom:26px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.footer b{color:var(--teal);font-weight:650}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icb{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(45,212,191,.12);color:var(--teal);border:1px solid rgba(45,212,191,.3);flex:none}
+.icb.y{background:rgba(246,201,69,.12);color:var(--yellow);border-color:rgba(246,201,69,.35)}
+.icb.p{background:rgba(242,100,143,.12);color:var(--pink);border-color:rgba(242,100,143,.35)}
+.icb.g{background:rgba(74,222,128,.12);color:var(--green);border-color:rgba(74,222,128,.35)}
+.icb .ic{width:26px;height:26px}
+.t-teal{color:var(--teal)}.t-y{color:var(--yellow)}.t-p{color:var(--pink)}.t-g{color:var(--green)}.t-m{color:var(--muted)}
+.tc{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--yellow);border:1px solid rgba(246,201,69,.65);border-radius:5px;padding:1px 5px 0;vertical-align:middle;margin-left:6px;line-height:15px;white-space:nowrap;background:rgba(246,201,69,.07)}
+.fn{position:absolute;left:0;right:0;bottom:-4px;font-size:13.5px;color:var(--dim);line-height:1.4}
+.fn b{color:var(--muted);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.pill-h{background:rgba(242,100,143,.15);color:var(--pink);border-color:rgba(242,100,143,.4)}
+.pill-m{background:rgba(246,201,69,.13);color:var(--yellow);border-color:rgba(246,201,69,.4)}
+.handoff{position:absolute;right:0;top:-106px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);background:rgba(45,212,191,.08);border:1px dashed rgba(45,212,191,.45);border-radius:999px;padding:6px 14px}
+.handoff b{color:var(--teal)}
+.row{display:flex;gap:18px}
+.grad{background:linear-gradient(90deg,var(--teal),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+svg text{font-family:inherit}
+.ax{stroke:rgba(150,190,220,.25);stroke-width:1}
+.axl{fill:var(--muted);font-size:13px}
+.grid{stroke:rgba(150,190,220,.09);stroke-width:1}
+/* animations: default = final state; active slide replays from start */
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:.9}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.slide.active .draw{animation:draw 1.8s ease both;animation-delay:var(--d,.2s)}
+.gx{transform-box:fill-box;transform-origin:left center}
+.gy{transform-box:fill-box;transform-origin:center bottom}
+.slide.active .gx{animation:growX 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.2s)}
+.slide.active .gy{animation:growY 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.2s)}
+.slide.active .rise{animation:rise .6s ease both;animation-delay:var(--d,.1s)}
+.slide.active .fade{animation:fade .8s ease both;animation-delay:var(--d,.3s)}
+body.static .slide *{animation:none!important;transition:none!important}
+body.static .slide{transition:none}
+/* bottom bar */
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--barH);display:flex;align-items:center;gap:8px;padding:0 12px;background:#07121f;border-top:1px solid rgba(130,180,220,.12);z-index:20}
+#bar button{font-family:inherit;color:var(--text);background:#12263b;border:1px solid rgba(130,180,220,.18);border-radius:10px;cursor:pointer}
+#bar button:hover{background:#18324d}
+.nav{width:44px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
+#dots{display:flex;gap:4px;flex:1;min-width:0}
+.dot{flex:1 1 0;min-width:0;height:54px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:3px solid var(--c)!important;line-height:1.05;overflow:hidden}
+.dot .n{font-size:16px;font-weight:700}.dot .l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dot.on{background:var(--teal)!important;color:#05211d!important;border-color:var(--teal)!important}
+.dot.on .l{color:#05322b}
+#timer{display:flex;align-items:center;gap:8px;height:52px;padding:0 14px;border:1px solid rgba(45,212,191,.55);border-radius:10px;background:#0b2230;flex:none;cursor:default}
+#timer .big{font-size:22px;font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+#timer .left{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#timer.warn{border-color:var(--yellow)}#timer.warn .big{color:var(--yellow)}
+#timer.over{border-color:var(--pink)}#timer.over .big{color:var(--pink)}
+#tplay{width:30px;height:30px;border:none!important;background:transparent!important;display:flex;align-items:center;justify-content:center;padding:0}
+.sq{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center}
+#fs{height:52px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;flex:none}
+@media (max-width:1500px){.dot .l{display:none}.dot{height:48px}}
+@media (max-width:1100px){#fs span,#timer .left{display:none}}
+#count{display:none;flex:1;text-align:center;font-size:18px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+#bar button{-webkit-appearance:none;appearance:none}#bar .nav,#bar .sq,#timer button{padding:0}
+@media (max-width:1050px){#dots{display:none}#count{display:block}}
+@media (max-width:560px){#treset,#timer .big{display:none}}
+/* notes + Q&A overlays */
+#notes{position:fixed;left:16px;bottom:calc(var(--barH) + 12px);width:min(560px,46vw);max-height:48vh;overflow:auto;background:rgba(6,16,28,.96);border:1px solid rgba(45,212,191,.45);border-radius:14px;padding:16px 20px;font-size:16px;line-height:1.5;display:none;z-index:25;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#notes.on{display:block}
+#notes h4{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+#notes .who{color:var(--yellow);font-weight:650}
+#qa{position:fixed;inset:0;bottom:var(--barH);background:rgba(4,11,20,.97);z-index:26;display:none;overflow:auto;padding:40px 7vw}
+#qa.on{display:block}
+#qa h3{font-size:30px;margin:0 0 4px}
+#qa .tabs{display:flex;gap:8px;margin:16px 0 20px}
+#qa .tabs button{font:inherit;font-size:15px;color:var(--text);background:#12263b;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+#qa .tabs button.on{background:var(--teal);color:#05211d}
+#qa .q{border-left:3px solid var(--teal);padding:8px 16px;margin:0 0 14px;background:rgba(22,48,74,.4);border-radius:0 10px 10px 0}
+#qa .q b{display:block;font-size:17px;margin-bottom:4px}
+#qa .q span{color:#c6d5e3;font-size:15.5px;line-height:1.5}
+#qa table{border-collapse:collapse;width:100%;font-size:15px}
+#qa td,#qa th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+#qa th{color:var(--teal);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+#qa .close{position:fixed;right:28px;top:20px;font:inherit;background:#12263b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.hide{display:none!important}
+aside.notes{display:none}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3M6 10v4M9.5 10v4"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M9 21l3-7 3 3v4M8 12l2-4 4 1 2 4M12 14l-1-5"/></symbol>
+ <symbol id="i-gov" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-9 6-15 15-15 0 9-5 15-14 15zM5 20l8-8"/></symbol>
+ <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a14 14 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></symbol>
+ <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M6 21h6M9 21V7a4 4 0 0 1 4-4h3M14 3h7l-1.5 3H15.5z"/><path d="M17 8v2M14.5 8.5l-1 1.5M19.5 8.5l1 1.5"/></symbol>
+ <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 17v-6"/></symbol>
+ <symbol id="i-dust" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+ <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l5 3v-3l5 3V7h3l.8-4h2.4L20 7v14zM7 18h2M12 18h2"/></symbol>
+ <symbol id="i-cable" viewBox="0 0 24 24"><path d="M4 3v6a4 4 0 0 0 8 0V8a4 4 0 0 1 8 0v13M2 3h4M18 21h4"/></symbol>
+ <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.5a1.8 1.8 0 0 1-1.6-2.7L5 13M10.5 5.3l1-1.7a1.8 1.8 0 0 1 3 0L17 8M17 19h2.5a1.8 1.8 0 0 0 1.6-2.7L19 13"/><path d="M14 19H8M8 19l2-2M8 19l2 2M5 13l-1-2.7M5 13l2.7-.7M17 8l-2.7.5M17 8l.6-2.8"/></symbol>
+ <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14.5" r="1"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 4h16l-2 10H2zM3 9h16M8 4l-1.5 10M14 4l-1 10M10 14v4M6 21h8"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+</svg>
+<div id="stage"><div id="deck">

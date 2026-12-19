@@ -1,0 +1,101 @@
+<!-- ============ 5 STAKEHOLDERS ============ -->
+<section class="slide" data-ch="Ch. 2" data-label="Stakeholders" data-c="teal">
+ <div class="kicker">Chapter 2 · Requirements and specifications</div>
+ <h2>From stakeholders to needs</h2>
+ <div class="body">
+  <div class="t-m" style="position:absolute;left:0;top:-6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase">Stakeholder</div>
+  <div class="t-m" style="position:absolute;left:700px;top:-6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase">Key need</div>
+  <svg width="1444" height="560" viewBox="0 0 1444 560" style="position:absolute;left:0;top:0;pointer-events:none">
+   {{S5_LINES}}
+  </svg>
+  {{S5_CARDS}}
+  <div style="position:absolute;left:1210px;right:0;top:24px;display:flex;flex-direction:column;gap:14px">
+   <div class="t-m" style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:-30px">Conflicts we must balance</div>
+   <div class="card rise" style="--d:1.2s;padding:16px;border-color:rgba(242,100,143,.45)"><svg class="ic t-p"><use href="#i-scale"/></svg><div style="font-weight:700;font-size:17px;margin-top:6px">Cost ↔ reliability</div><div class="t-m" style="font-size:14px;margin-top:4px">A bigger battery and panel light more nights but raise the price</div></div>
+   <div class="card rise" style="--d:1.4s;padding:16px;border-color:rgba(246,201,69,.45)"><svg class="ic t-y"><use href="#i-scale"/></svg><div style="font-weight:700;font-size:17px;margin-top:6px">Saving ↔ safety</div><div class="t-m" style="font-size:14px;margin-top:4px">Dimming saves energy but must never leave the road too dark</div></div>
+  </div>
+  <div class="fn">Source: Part 3, 3.1.1 stakeholder analysis and 3.1.2 needs summary.</div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈45 s).</span> Thank you, Shahad. We identified five stakeholders. Road users need steady light from dusk to dawn. The municipality pays, so it needs low installation and running cost. Maintenance crews want remote status so they visit only faulty lights. Rural residents want light without waiting for a grid extension, and without glare. Environmental bodies want less fossil fuel. Two conflicts stand out: cost against reliability, because a bigger battery costs more, and energy saving against safety, because dimming must never leave the road too dark. These two tensions drive the rest of our design.</aside>
+</section>
+
+<!-- ============ 6 FUNCTIONAL REQ ============ -->
+<section class="slide" data-ch="Ch. 2" data-label="Functional" data-c="teal">
+ <div class="kicker">Chapter 2 · Requirements and specifications</div>
+ <h2>Five functional requirements: what the light must do</h2>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
+   {{FR_CARDS}}
+  </div>
+  <div class="card" style="position:absolute;left:0;right:0;top:470px;padding:14px 22px;display:flex;align-items:center;gap:14px"><svg class="ic t-teal"><use href="#i-check"/></svg><span style="font-size:17px">Every requirement traces back to a stakeholder need and has a test. <span class="t-m">Test methods are our draft proposal for the prototype stage.</span></span></div>
+  <div class="fn">Source: Part 3, 3.2.1. Priority: <span class="chip pill-h" style="font-size:11px;padding:1px 7px">H</span> high, <span class="chip pill-m" style="font-size:11px;padding:1px 7px">M</span> medium.</div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈40 s).</span> Our five functional requirements say what the light must do. FR-01: run on the solar panel and battery only. FR-02: charge the battery with overcharge and deep-discharge protection. FR-03: switch on at dusk and off at dawn. FR-04: dim when no one is near and brighten on detection. FR-05: send its status to a remote display. The first four are high priority. Under each card is how we plan to test it, so every requirement can be checked, not just stated.</aside>
+</section>
+
+<!-- ============ 7 NON-FUNCTIONAL ============ -->
+<section class="slide" data-ch="Ch. 2" data-label="Non-functional" data-c="teal">
+ <div class="kicker">Chapter 2 · Requirements and specifications</div>
+ <h2>Four measurable targets, checked against our design</h2>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+   {{NFR_CARDS}}
+  </div>
+  <div class="fn">Source: Part 3, 3.2.2. "Our design" = model results (slides 13–14), not measurements. Lux by lumen method: 40 W × 150 lm/W, 35 m spacing, 7 m road, MF 0.8; P4 = 5 lx, P6 = 2 lx [10]. Utilisation factor 0.4 (design value; depends on the luminaire chosen).</div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈45 s).</span> The non-functional requirements give us numbers to design against. The battery must last at least three nights without sun; our design gives about {{AUT_DIM}} nights. Dimming must save at least 30 percent; our simulation gives {{SAVING}} percent. Illuminance must be at least 5 lux at full brightness; a 40-watt LED at our assumed spacing gives about {{LUX}} lux. And the enclosure must be IP65 and work at 50 degrees. The green checks show that the model meets every target. These are model results, and the prototype must confirm them.</aside>
+</section>
+
+<!-- ============ 8 CONSTRAINTS ============ -->
+<section class="slide" data-ch="Ch. 2" data-label="Constraints" data-c="teal">
+ <div class="kicker">Chapter 2 · Requirements and specifications</div>
+ <h2>The constraints we designed within</h2>
+ <div class="body">
+  <svg width="760" height="560" viewBox="0 0 760 560" style="position:absolute;left:0;top:-10px">
+   <g stroke="rgba(45,212,191,.35)" stroke-width="1.5" stroke-dasharray="5 6"><line x1="380" y1="280" x2="380" y2="95"/><line x1="380" y1="280" x2="610" y2="280"/><line x1="380" y1="280" x2="380" y2="465"/><line x1="380" y1="280" x2="150" y2="280"/></g>
+   <circle cx="380" cy="280" r="78" fill="rgba(45,212,191,.12)" stroke="#2dd4bf" stroke-width="2"/>
+   <text x="380" y="274" text-anchor="middle" fill="#e9f1f8" font-size="21" font-weight="700">Design</text><text x="380" y="300" text-anchor="middle" fill="#e9f1f8" font-size="21" font-weight="700">space</text>
+   <g class="fade" style="--d:.3s"><circle cx="380" cy="80" r="34" fill="#12304a" stroke="#f6c945" stroke-width="2"/><use href="#i-coins" x="364" y="64" width="32" height="32" stroke="#f6c945" fill="none" stroke-width="1.8"/>
+    <text x="430" y="66" fill="#f6c945" font-size="18" font-weight="700">Budget</text><text x="430" y="90" fill="#94abc0" font-size="15">Limited student budget</text></g>
+   <g class="fade" style="--d:.5s"><circle cx="630" cy="280" r="34" fill="#12304a" stroke="#2dd4bf" stroke-width="2"/><use href="#i-chip" x="614" y="264" width="32" height="32" stroke="#2dd4bf" fill="none" stroke-width="1.8"/>
+    <text x="630" y="340" text-anchor="middle" fill="#2dd4bf" font-size="18" font-weight="700">Technology</text><text x="630" y="364" text-anchor="middle" fill="#94abc0" font-size="15">Locally available parts</text></g>
+   <g class="fade" style="--d:.7s"><circle cx="380" cy="480" r="34" fill="#12304a" stroke="#f2648f" stroke-width="2"/><use href="#i-doc" x="364" y="464" width="32" height="32" stroke="#f2648f" fill="none" stroke-width="1.8"/>
+    <text x="430" y="474" fill="#f2648f" font-size="18" font-weight="700">Standards</text><text x="430" y="498" fill="#94abc0" font-size="15">Electrical safety and lighting codes</text></g>
+   <g class="fade" style="--d:.9s"><circle cx="130" cy="280" r="34" fill="#12304a" stroke="#4ade80" stroke-width="2"/><use href="#i-clock" x="114" y="264" width="32" height="32" stroke="#4ade80" fill="none" stroke-width="1.8"/>
+    <text x="130" y="340" text-anchor="middle" fill="#4ade80" font-size="18" font-weight="700">Schedule</text><text x="130" y="364" text-anchor="middle" fill="#94abc0" font-size="15">One fixed semester</text></g>
+  </svg>
+  <div style="position:absolute;left:800px;right:0;top:0">
+   <div class="t-m" style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">Assumptions to verify</div>
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card rise" style="--d:.3s;padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="icb y"><svg class="ic"><use href="#i-sun"/></svg></div><div style="font-size:16px">Oman's sun supports year-round operation <span class="chip" style="color:var(--green);font-size:11px;padding:1px 8px">verified</span><div class="t-m" style="font-size:14px">worst month (Dec): {{PSH}} kWh/m²/day on a 25° panel [9]</div></div></div>
+    <div class="card rise" style="--d:.45s;padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="icb"><svg class="ic"><use href="#i-dust"/></svg></div><div style="font-size:16px">Periodic cleaning keeps dust loss near 10 %<div class="t-m" style="font-size:14px">Muscat data: −18 % after 3 weeks [5]; we plan cleaning every 3 weeks</div></div></div>
+    <div class="card rise" style="--d:.6s;padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="icb p"><svg class="ic"><use href="#i-lamp"/></svg></div><div style="font-size:16px">A small prototype can represent a full-size light<div class="t-m" style="font-size:14px">same control logic, scaled power</div></div></div>
+    <div class="card rise" style="--d:.75s;padding:14px 18px;display:flex;gap:14px;align-items:center"><div class="icb g"><svg class="ic"><use href="#i-check"/></svg></div><div style="font-size:16px">The supervisor approves the components<div class="t-m" style="font-size:14px">pending review of slide 12 choices</div></div></div>
+   </div>
+  </div>
+  <div class="fn">Source: Part 3, 3.2.3 constraints and assumptions. [5] Al Siyabi et al., 2021. [9] EU JRC PVGIS 5.3, SARAH3 hourly data 2005–2023.</div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈35 s).</span> We worked inside four constraints: a limited student budget, one fixed semester, components we can buy locally, and electrical safety and lighting standards. We also made four assumptions that we still have to check. Oman's sun is strong enough all year; we designed for a worst month of {{PSH}} peak sun hours, which we must confirm with local data. Regular cleaning keeps dust loss near 10 percent. A small prototype can represent a full-size light. And the supervisor approves our components.</aside>
+</section>
+
+<!-- ============ 9 DECISION MATRIX ============ -->
+<section class="slide" data-ch="Ch. 2" data-label="Concepts" data-c="teal">
+ <div class="kicker">Chapter 2 · Requirements and specifications</div>
+ <h2>Three concepts, one winner</h2>
+ <div class="body">
+  <div class="card" style="position:absolute;left:0;top:0;width:740px;height:540px;padding:20px 24px">
+   <div style="display:flex;align-items:center;gap:8px;font-size:15px"><span class="t-m">Weights:</span>
+    <button class="wbtn on" data-w="team">Team weights</button><button class="wbtn" data-w="equal">Equal weights</button><span class="t-m" style="font-size:13px;margin-left:auto">team scores</span></div>
+   <table id="dm" style="width:100%;border-collapse:separate;border-spacing:6px 7px;margin-top:10px;font-size:16px">
+    <thead><tr style="color:var(--yellow);font-size:14px;text-align:center"><th style="text-align:left;color:var(--teal);font-weight:650">Criterion</th><th style="font-weight:650">Weight</th><th>A</th><th>B</th><th>C</th></tr></thead>
+    <tbody>{{DM_ROWS}}</tbody>
+    <tfoot><tr><td style="font-weight:750;padding-top:6px">Weighted score</td><td></td>{{DM_TOT}}</tr></tfoot>
+   </table>
+   <div class="t-m" style="font-size:13.5px;margin-top:8px">Scores 1 to 5 agreed by the team; weighted score = Σ weight × score. C wins under both weightings.</div>
+  </div>
+  <div style="position:absolute;left:770px;right:0;top:0;display:flex;flex-direction:column;gap:14px">
+   {{DM_CONCEPTS}}
+  </div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈45 s).</span> We compared three concepts. A is a grid-tied LED with a timer. B is a solar light with fixed dimming by the clock. C is a solar light with smart, motion-based dimming and remote monitoring. We scored them from 1 to 5 on six criteria, with night-time reliability weighted highest. A is reliable but expensive in rural areas and burns fossil fuel. B is cheaper but cannot react to traffic. C scores {{DM_C}}, the highest, and it still wins if we give every criterion equal weight, so the choice is robust. You can switch the weights here live.</aside>
+</section>

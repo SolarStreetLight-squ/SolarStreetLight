@@ -1,0 +1,106 @@
+</div></div>
+<div id="notes"><h4>Speaker notes · <span id="nslide"></span></h4><div id="ntext"></div><div class="t-m" style="font-size:12.5px;margin-top:10px">N: hide notes · Q: Q&amp;A prep · F: full screen</div></div>
+<div id="qa">
+ <button class="close" onclick="toggleQA(false)">Close (Esc)</button>
+ <h3>Q&amp;A prep <span class="t-m" style="font-size:16px;font-weight:400">· hidden page, not part of the 20 slides</span></h3>
+ <div class="tabs"><button class="on" data-t="qlist">Likely questions</button><button data-t="tlist">Design values</button><button data-t="refs">References</button><button data-t="keys">Keys</button></div>
+ <div id="qlist">{{QA}}</div>
+ <div id="tlist" class="hide"><table><thead><tr><th>#</th><th>Item</th><th>Value used in the deck</th><th>Slides</th></tr></thead><tbody>{{TLIST}}</tbody></table></div>
+ <div id="refs" class="hide"><table><tbody>{{REFS}}</tbody></table></div>
+ <div id="keys" class="hide" style="font-size:16px;line-height:1.9">← → / PageUp PageDown / Space: move between slides<br>Home / End: first / last slide<br>N: speaker notes · Q: this page · F: full screen · P: pause or start timer · R: reset timer<br>Add <code>#7</code> to the address to open slide 7 directly.</div>
+</div>
+<div id="bar">
+ <button class="nav" id="prev" title="Previous (←)"><svg class="ic"><use href="#i-left"/></svg></button>
+ <div id="dots"></div><div id="count">1 / 20</div>
+ <button class="nav" id="next" title="Next (→)"><svg class="ic"><use href="#i-right"/></svg></button>
+ <div id="timer"><button id="tplay" title="Start / pause timer (P)"><svg class="ic" style="color:var(--teal)"><use href="#i-play"/></svg></button><span class="big" id="tel">0:00</span><span class="left" id="tleft">· 20:00 left</span></div>
+ <button class="sq" id="treset" title="Reset timer (R)"><svg class="ic"><use href="#i-reset"/></svg></button>
+ <button class="sq" id="qbtn" title="Q&amp;A prep (Q)" style="font-weight:700;font-size:13px">Q&amp;A</button>
+ <button class="sq" id="nbtn" title="Speaker notes (N)" style="font-weight:700;font-size:14px">N</button>
+ <button id="fs" title="Full screen (F)"><svg class="ic"><use href="#i-full"/></svg><span>Full screen</span></button>
+</div>
+<script>
+(function(){
+const slides=[...document.querySelectorAll('.slide')];const N=slides.length;
+const deck=document.getElementById('deck');const COL={teal:'#2dd4bf',yellow:'#f6c945',pink:'#f2648f',green:'#4ade80'};
+const params=new URLSearchParams(location.search);if(params.has('static'))document.body.classList.add('static');
+// footers + dots
+const dots=document.getElementById('dots');
+slides.forEach((s,i)=>{
+  const f=document.createElement('div');f.className='footer';
+  f.innerHTML='<span><b>Smart Solar Street Lighting</b> · Capstone design project</span><span>'+s.dataset.ch+' · '+(i+1)+' / '+N+'</span>';
+  s.appendChild(f);
+  const b=document.createElement('button');b.className='dot';b.style.setProperty('--c',COL[s.dataset.c]);
+  b.innerHTML='<span class="n">'+(i+1)+'</span><span class="l">'+s.dataset.label+'</span>';b.title=(i+1)+' · '+s.dataset.label;
+  b.onclick=()=>go(i);dots.appendChild(b);
+});
+let cur=-1;
+function go(i){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+  if(cur>=0)slides[cur].classList.remove('active');
+  // restart animations
+  const s=slides[i];s.classList.remove('active');void s.offsetWidth;s.classList.add('active');
+  cur=i;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+  document.getElementById('progress').style.width=((i+1)/N*100)+'%';
+  try{if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));}catch(e){}
+  const cnt=document.getElementById('count');if(cnt)cnt.textContent=(i+1)+' / '+N;
+  const n=s.querySelector('aside.notes');document.getElementById('ntext').innerHTML=n?n.innerHTML:'';
+  document.getElementById('nslide').textContent=(i+1)+' / '+N+' · '+s.dataset.label;
+  if(i>0&&!started){startT();}
+}
+function fit(){const st=document.getElementById('stage');const sc=Math.min(st.clientWidth/1600,st.clientHeight/900);deck.style.transform='scale('+sc+')';}
+window.addEventListener('resize',fit);fit();
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+// timer
+const TOTAL=20*60;let el=0,run=false,started=false,last=0;
+const tel=document.getElementById('tel'),tleft=document.getElementById('tleft'),tbox=document.getElementById('timer'),tplay=document.getElementById('tplay');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function draw(){tel.textContent=fmt(el);const left=TOTAL-el;tleft.textContent=left>=0?'· '+fmt(left)+' left':'· '+fmt(-left)+' over';
+  tbox.classList.toggle('warn',left<=300&&left>60);tbox.classList.toggle('over',left<=60);
+  tplay.innerHTML='<svg class="ic" style="color:var(--teal)"><use href="#i-'+(run?'pause':'play')+'"/></svg>';}
+function startT(){started=true;run=true;last=performance.now();draw();}
+function toggleT(){if(run){run=false;}else{startT();}draw();}
+setInterval(()=>{if(run){const t=performance.now();el+=(t-last)/1000;last=t;draw();}},250);
+tplay.onclick=toggleT;document.getElementById('treset').onclick=()=>{el=0;run=false;started=false;draw();};draw();
+// fullscreen
+const DE=document.documentElement;
+const reqFS=DE.requestFullscreen||DE.webkitRequestFullscreen;const exitFS=document.exitFullscreen||document.webkitExitFullscreen;
+const fsOK=!!reqFS&&(document.fullscreenEnabled!==false||document.webkitFullscreenEnabled);
+function fs(){try{const cur=document.fullscreenElement||document.webkitFullscreenElement;const p=cur?exitFS.call(document):reqFS.call(DE);if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+const fsb=document.getElementById('fs');fsb.onclick=fs;if(!fsOK)fsb.style.display='none';
+// touch: swipe on the slide to move
+let tx=null,ty=null;const stg=document.getElementById('stage');
+stg.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+stg.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0];const dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));},{passive:true});
+// notes + QA
+const notes=document.getElementById('notes');document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');
+const qa=document.getElementById('qa');window.toggleQA=(v)=>qa.classList.toggle('on',v);
+qa.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{qa.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['qlist','tlist','refs','keys'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==b.dataset.t));});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k==='Escape'){toggleQA(false);notes.classList.remove('on');return;}
+  if(k==='q'||k==='Q'){toggleQA(!qa.classList.contains('on'));return;}
+  if(qa.classList.contains('on'))return;
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1);}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='n'||k==='N')notes.classList.toggle('on');
+  else if(k==='f'||k==='F')fs();
+  else if(k==='p'||k==='P')toggleT();
+  else if(k==='r'||k==='R')document.getElementById('treset').click();
+});
+// decision matrix weights
+const W={team:{{W_TEAM}},equal:{{W_EQ}}};const SC={{DM_SC}};
+document.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.wbtn').forEach(x=>x.classList.toggle('on',x===b));
+  const w=W[b.dataset.w];document.querySelectorAll('#dm .wv').forEach((c,i)=>c.textContent=w[i].toFixed(2));
+  const tot=[0,1,2].map(j=>SC.reduce((a,r,i)=>a+r[j]*w[i],0));const mx=Math.max(...tot);
+  tot.forEach((t,j)=>{const c=document.getElementById('dmt'+j);c.textContent=t.toFixed(2);c.classList.toggle('win',t===mx);
+    const v=document.getElementById('dmv'+j);if(v)v.textContent=t.toFixed(2);const bar=document.getElementById('dmb'+j);if(bar)bar.setAttribute('width',(t/5*240).toFixed(1));});});
+let h0=NaN;try{h0=parseInt(location.hash.slice(1));}catch(e){}go(isNaN(h0)?0:h0-1);
+if(params.has('notes'))notes.classList.add('on');if(params.has('qa'))toggleQA(true);
+window.addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(!isNaN(h))go(h-1);});
+document.getElementById('qbtn').onclick=()=>toggleQA(!qa.classList.contains('on'));
+})();
+</script>
+</body>
+</html>

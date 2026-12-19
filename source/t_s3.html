@@ -1,0 +1,148 @@
+<!-- ============ 10 FUNCTIONAL DECOMPOSITION ============ -->
+<section class="slide" data-ch="Ch. 3" data-label="Functions" data-c="yellow">
+ <div class="kicker">Chapter 3 · System design and modeling</div>
+ <h2>Functional decomposition: input, transform, output</h2>
+ <div class="body">
+  <svg width="1444" height="560" viewBox="0 0 1444 560" style="overflow:visible">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb3cf"/></marker>
+   <marker id="ary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6c945"/></marker></defs>
+   <rect x="318" y="0" width="790" height="500" rx="18" fill="rgba(246,201,69,.035)" stroke="#f6c945" stroke-opacity=".6" stroke-dasharray="7 6" stroke-width="1.6"/>
+   <g transform="translate(560 -12)"><rect width="320" height="26" rx="13" fill="#0f2a43" stroke="#f6c945" stroke-opacity=".7"/><use href="#i-chip" x="12" y="4" width="18" height="18" stroke="#f6c945" fill="none" stroke-width="2"/><text x="38" y="18" fill="#f6c945" font-size="14" font-weight="700">Smart controller (microcontroller)</text></g>
+   <!-- flows -->
+   <g stroke="#8fb3cf" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M252 86H346" class="draw" pathLength="1" stroke-dasharray="1"/>
+    <path d="M252 236H346" class="draw" pathLength="1" stroke-dasharray="1"/>
+    <path d="M252 351H715V258H746" class="draw" pathLength="1" stroke-dasharray="1"/>
+    <path d="M682 236H746" class="draw" pathLength="1" style="--d:.6s" stroke-dasharray="1"/>
+    <path d="M715 452V476H1160V386H1186" class="draw" pathLength="1" style="--d:1s" stroke-dasharray="1"/>
+    <path d="M1160 452H1186" class="draw" pathLength="1" style="--d:1.2s" stroke-dasharray="1"/>
+    <path d="M1082 236H1186" class="draw" pathLength="1" style="--d:1s" stroke-dasharray="1"/>
+   </g>
+   <g stroke="#f6c945" stroke-width="2.4" fill="none" marker-end="url(#ary)"><path d="M682 86H746" class="draw" pathLength="1" style="--d:.5s" stroke-dasharray="1"/><path d="M915 134V186" class="draw" pathLength="1" style="--d:.8s" stroke-dasharray="1"/></g>
+   <path d="M1082 98H1132V406H884" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="5 5" fill="none" marker-end="url(#ar)" opacity=".8"/>
+   <text x="700" y="78" fill="#f6c945" font-size="12.5" text-anchor="middle">energy</text><text x="924" y="166" fill="#f6c945" font-size="12.5">power</text><text x="1140" y="290" fill="#2dd4bf" font-size="12.5" transform="rotate(90 1140 290)">status data</text>
+   <!-- inputs -->
+   {{S10_BOXES}}
+   <text x="126" y="530" text-anchor="middle" fill="#94abc0" font-size="13" letter-spacing="2">INPUTS</text>
+   <text x="713" y="530" text-anchor="middle" fill="#94abc0" font-size="13" letter-spacing="2">TRANSFORM</text>
+   <text x="1316" y="530" text-anchor="middle" fill="#94abc0" font-size="13" letter-spacing="2">OUTPUTS</text>
+  </svg>
+  <div class="fn">Source: Part 3, 3.3.1–3.3.3 and Figure 3.1 (functions F-01 to F-05 and their sub-functions). Parts named in grey (MPPT, LiFePO4, radar, LoRa) are the choices on slide 12.</div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈45 s).</span> Here is how the system works as functions. Three inputs come in: sunlight, the darkness level and motion on the road. Inside the controller there are five functions. F-01 harvests energy through the MPPT charger. F-02 stores it in the battery and protects it. F-03 detects dusk and dawn from the panel voltage, so we need no extra light sensor. F-04 sets the light level from the radar signal. F-05 collects status data and reports it. The outputs are light on the road, status on the maintenance dashboard, and fault alerts.</aside>
+</section>
+
+<!-- ============ 11 BEHAVIOUR ============ -->
+<section class="slide" data-ch="Ch. 3" data-label="Behaviour" data-c="yellow">
+ <div class="kicker">Chapter 3 · System design and modeling</div>
+ <h2>How the light behaves through the night</h2>
+ <div class="body">
+  <svg width="660" height="560" viewBox="0 0 660 560" style="position:absolute;left:0;top:-8px">{{S11_FLOW}}</svg>
+  <div class="card" style="position:absolute;left:690px;right:0;top:0;height:470px;padding:20px 24px">
+   <b style="font-size:18px">Dimming logic in action</b> <span class="t-m" style="font-size:14px">· simulated 22:00 to 01:00</span>
+   <svg width="700" height="320" viewBox="0 0 700 320" style="margin-top:8px">{{S11_CHART}}</svg>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+    <span class="chip"><span style="width:12px;height:12px;border-radius:3px;background:#f6c945;display:inline-block"></span>Lamp output</span>
+    <span class="chip"><span style="width:10px;height:10px;border-radius:50%;background:#2dd4bf;display:inline-block"></span>Radar detection</span>
+    <span class="chip">Design: idle 30 % · hold 2 min</span>
+   </div>
+  </div>
+  <div class="card" style="position:absolute;left:690px;right:0;top:488px;padding:12px 20px;display:flex;gap:12px;align-items:center;border-color:rgba(74,222,128,.4)"><svg class="ic t-g"><use href="#i-shield"/></svg><span style="font-size:15.5px"><b>Fail-safe:</b> if the radar or controller fails, the driver defaults to <b class="t-g">100 %</b>. The light is never switched off at night.</span></div>
+  <div class="fn">Main flow from Part 3, 3.4 and Figure 3.2: charge by day, switch on at night, brighten on motion, dim when clear, switch off at dawn. The battery check, status timer and fail-safe add the detail our model needs (slides 13–14).</div>
+ </div>
+ <aside class="notes"><span class="who">Hawa (≈45 s).</span> This flowchart is our behavioral model. In the day the battery charges. When the panel voltage drops, the controller knows it is dusk and reads the battery level. If the battery is low it enters a low-energy mode, but it never turns the light off. Late at night the lamp idles at 30 percent. When the radar sees a car or pedestrian it goes to 100 percent and holds for two minutes. Every 15 minutes it sends its status. The chart on the right shows three simulated hours: each teal dot is a detection. If anything fails, the light goes to full brightness. <b>Hand-off:</b> Kholod will now show how we chose the components and sized them.</aside>
+</section>
+
+<!-- ============ 12 COMPONENTS ============ -->
+<section class="slide" data-ch="Ch. 3" data-label="Components" data-c="yellow">
+ <div class="kicker">Chapter 3 · System design and modeling</div>
+ <h2>Key component decisions</h2>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;height:560px">
+   <div class="card" style="padding:18px 22px">
+    <div style="display:flex;align-items:center;gap:12px"><div class="icb y"><svg class="ic"><use href="#i-bolt"/></svg></div><div><b style="font-size:19px">Charge controller</b><div class="t-m" style="font-size:14px">energy delivered to the battery</div></div><span class="chip" style="margin-left:auto;color:var(--green);border-color:rgba(74,222,128,.5)"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>MPPT</span></div>
+    <svg width="660" height="150" viewBox="0 0 660 150" style="margin-top:10px">{{S12_MPPT}}</svg>
+    <div style="font-size:14.5px;color:#c6d5e3">MPPT harvests <b class="t-y">+{{GAIN70}} % to +{{GAIN25}} %</b> more energy, so the panel can stay smaller. Gain is lowest in heat, as Vmp falls.</div>
+   </div>
+   <div class="card" style="padding:18px 22px">
+    <div style="display:flex;align-items:center;gap:12px"><div class="icb p"><svg class="ic"><use href="#i-bat"/></svg></div><div><b style="font-size:19px">Battery chemistry</b><div class="t-m" style="font-size:14px">life in a hot climate</div></div><span class="chip" style="margin-left:auto;color:var(--green);border-color:rgba(74,222,128,.5)"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>LiFePO4</span></div>
+    <svg width="660" height="150" viewBox="0 0 660 150" style="margin-top:10px">{{S12_BAT}}</svg>
+    <div style="font-size:14.5px;color:#c6d5e3">LiFePO4 gives 5× the cycles of gel at 80 % depth [7][8]. Its 50 °C charge limit means the battery box must be shaded and vented.</div>
+   </div>
+   <div class="card" style="padding:18px 22px">
+    <div style="display:flex;align-items:center;gap:12px"><div class="icb"><svg class="ic"><use href="#i-radar"/></svg></div><div><b style="font-size:19px">Presence sensor</b><div class="t-m" style="font-size:14px">must work on 40 °C+ summer nights</div></div><span class="chip" style="margin-left:auto;color:var(--green);border-color:rgba(74,222,128,.5)"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Microwave radar</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:14.5px">
+     <div style="border:1px solid rgba(242,100,143,.4);border-radius:12px;padding:12px 14px"><b class="t-p">PIR (rejected)</b><div style="color:#c6d5e3;margin-top:4px;line-height:1.45">Sees the <i>temperature difference</i> between a body (≈37 °C) and the background. When the road is as warm as a person, it misses them.</div></div>
+     <div style="border:1px solid rgba(74,222,128,.4);border-radius:12px;padding:12px 14px"><b class="t-g">Radar (chosen)</b><div style="color:#c6d5e3;margin-top:4px;line-height:1.45">Detects movement by Doppler shift, so heat does not blind it. Works through the IP65 cover.</div></div>
+    </div>
+   </div>
+   <div class="card" style="padding:18px 22px">
+    <div style="display:flex;align-items:center;gap:12px"><div class="icb g"><svg class="ic"><use href="#i-lamp"/></svg></div><div><b style="font-size:19px">LED and driver</b><div class="t-m" style="font-size:14px">how dimming is done</div></div><span class="chip" style="margin-left:auto;color:var(--green);border-color:rgba(74,222,128,.5)"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>CC driver + PWM dim</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;text-align:center">
+     <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:12px"><div style="font-size:30px;font-weight:800" class="t-y">40 W</div><div class="t-m" style="font-size:13px">LED module</div></div>
+     <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:12px"><div style="font-size:30px;font-weight:800" class="t-y">150 lm/W</div><div class="t-m" style="font-size:13px">efficacy</div></div>
+     <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:12px"><div style="font-size:30px;font-weight:800" class="t-y">12 V</div><div class="t-m" style="font-size:13px">DC, no inverter</div></div>
+    </div>
+    <div style="font-size:14.5px;color:#c6d5e3;margin-top:10px">A constant-current driver with a PWM input lets the controller set any level from 30 % to 100 %.</div>
+   </div>
+  </div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈45 s).</span> Thank you, Hawa. Four component choices shape the design. For the charge controller we chose MPPT. Our calculation shows it harvests between {{GAIN70}} and {{GAIN25}} percent more energy than a PWM controller, depending on panel temperature. For the battery we chose lithium iron phosphate, because it can be discharged deeper and lasts many more cycles in heat than lead-acid. For presence detection we chose microwave radar, because a PIR sensor looks for warm bodies and in an Omani summer night the road can be as warm as a person. And a 12-volt LED with a dimmable driver avoids any inverter.</aside>
+</section>
+
+<!-- ============ 13 POWER BUDGET ============ -->
+<section class="slide" data-ch="Ch. 3" data-label="Power" data-c="yellow">
+ <div class="kicker">Chapter 3 · System design and modeling</div>
+ <h2>Power and energy budget for one light</h2>
+ <div class="body">
+  <div style="position:absolute;left:0;top:0;width:640px;display:flex;flex-direction:column;gap:18px">
+   <div class="card rise" style="--d:.1s;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px"><span class="chip" style="color:var(--yellow)">1</span><b style="font-size:17px">Daily load in December (with smart dimming)</b></div>
+    <div style="font-size:16px;margin-top:6px;color:#c6d5e3">Lamp {{E_LAMP_DIM}} Wh + controller, radar, radio 24 h × 1 W = 24 Wh</div>
+    <div style="font-size:26px;font-weight:800;margin-top:4px" class="t-y">= {{E_LOAD_DIM}} Wh/day</div></div>
+   <div class="card rise" style="--d:.3s;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px"><span class="chip" style="color:var(--teal)">2</span><b style="font-size:17px">Battery for 3 nights (NFR-01)</b></div>
+    <div style="font-size:16px;margin-top:6px;color:#c6d5e3">3 × {{E_LOAD_DIM}} Wh ÷ (0.80 depth of discharge × 0.95) = {{CBAT_REQ}} Wh → {{AH_REQ}} Ah at 12.8 V</div>
+    <div style="font-size:26px;font-weight:800;margin-top:4px" class="t-teal">Choose 12.8 V, 150 Ah = 1920 Wh</div><div class="t-p" style="font-size:14px">our first choice, 120 Ah, gives only {{AUT120}} nights: fails NFR-01</div></div>
+   <div class="card rise" style="--d:.5s;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px"><span class="chip" style="color:var(--green)">3</span><b style="font-size:17px">Panel for the worst month (December)</b></div>
+    <div style="font-size:16px;margin-top:6px;color:#c6d5e3">{{E_LOAD_DIM}} Wh ÷ 0.95 battery = {{E_LOAD_ETA}} Wh; ÷ ({{PSH}} h × {{DERATE}}) = {{PPV_MIN}} Wp minimum</div>
+    <div style="font-size:26px;font-weight:800;margin-top:4px" class="t-g">Choose 2 × 100 Wp = 200 Wp</div>
+    <div class="t-m" style="font-size:14px">extra margin refills an empty battery in about {{RECOVER}} sunny days</div></div>
+  </div>
+  <div class="card" style="position:absolute;left:670px;right:0;top:0;height:530px;padding:18px 22px">
+   <b style="font-size:17px">Daily energy, Wh</b>
+   <svg width="730" height="420" viewBox="0 0 730 420" style="margin-top:6px">{{S13_BARS}}</svg>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;margin-top:4px">
+    <span class="t-m" style="align-self:center">Derating {{DERATE}} =</span>
+    <span class="chip">heat {{K_TEMP}}</span><span class="chip">dust 0.90</span><span class="chip">MPPT + wiring 0.95</span><span class="chip">charging 0.95</span>
+   </div>
+  </div>
+  <div class="fn"><b>Data:</b> December averages from PVGIS-SARAH3 hourly data 2005–2023, 25° south-facing panel, cell temperature by NOCT model [9]; night 17:25–06:44 (13.3 h). <b>Design values:</b> 40 W LED, full power until 22:00 and from 05:00, 30 % idle with motion 20 % of the time, 1 W electronics.</div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈50 s).</span> This is the sizing, step by step. With smart dimming the lamp uses about {{E_LAMP_DIM}} watt-hours a night, plus 24 for the electronics, so {{E_LOAD_DIM}} watt-hours a day. For three nights without sun, after depth of discharge and efficiency, we need {{CBAT_REQ}} watt-hours, so we choose a 120 amp-hour, 12.8-volt battery. For the panel we take the worst month, {{PSH}} sun hours, and derate for heat, dust and losses to 0.65. That needs {{PPV_MIN}} watts; we choose 200 so the battery can recover after cloudy or dusty days. The chart shows the panel yield is well above the load. All of these inputs are assumptions we still have to confirm.</aside>
+</section>
+
+<!-- ============ 14 SIMULATION ============ -->
+<section class="slide" data-ch="Ch. 3" data-label="Simulation" data-c="yellow">
+ <div class="kicker">Chapter 3 · System design and modeling</div>
+ <h2>Simulating one December day, minute by minute</h2>
+ <div class="body">
+  <div class="card" style="position:absolute;left:0;top:0;width:990px;height:560px;padding:16px 20px">
+   <svg width="950" height="500" viewBox="0 0 950 500">{{S14_CHART}}</svg>
+   <div style="display:flex;gap:10px;font-size:13.5px;margin-top:2px;flex-wrap:wrap">
+    <span class="chip"><span style="width:18px;height:3px;background:#2dd4bf;display:inline-block"></span>With smart dimming</span>
+    <span class="chip"><span style="width:18px;height:0;border-top:3px dashed #f2648f;display:inline-block"></span>Constant full brightness</span>
+    <span class="chip"><span style="width:14px;height:10px;background:rgba(246,201,69,.35);display:inline-block"></span>Solar input</span>
+   </div>
+  </div>
+  <div style="position:absolute;left:1014px;right:0;top:0;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+   <div class="card rise" style="--d:.4s;grid-column:span 2;padding:16px 18px;border-color:rgba(74,222,128,.5)"><div style="font-size:44px;font-weight:800" class="t-g">{{SAVING}} % <span style="font-size:18px;font-weight:600;color:#c6d5e3">over a year</span></div><div style="font-size:14.5px;color:#c6d5e3">target ≥ 30 % met. <b class="t-y">December alone: {{SAVING_DEC}} %</b>, just under, because of the longest nights</div>
+    <svg width="380" height="26" viewBox="0 0 380 26" style="margin-top:8px"><rect x="0" y="6" width="380" height="14" rx="7" fill="rgba(255,255,255,.07)"/><rect class="gx" style="--d:.8s" x="0" y="6" width="{{SAVE_W}}" height="14" rx="7" fill="#4ade80"/><line x1="114" y1="0" x2="114" y2="26" stroke="#f6c945" stroke-width="2.5"/></svg>
+    <div class="t-m" style="font-size:12px;display:flex;justify-content:space-between;width:380px"><span>0 %</span><span style="margin-left:60px;color:var(--yellow)">30 % target</span><span>100 %</span></div></div>
+   <div class="card rise" style="--d:.55s;padding:14px 16px"><div style="font-size:34px;font-weight:800" class="t-y">{{AUT_DIM}}</div><div style="font-size:13.5px;color:#c6d5e3">nights of autonomy with dimming</div></div>
+   <div class="card rise" style="--d:.65s;padding:14px 16px"><div style="font-size:34px;font-weight:800" class="t-p">{{AUT_NODIM}}</div><div style="font-size:13.5px;color:#c6d5e3">nights without dimming: fails NFR-01</div></div>
+   <div class="card rise" style="--d:.75s;padding:14px 16px"><div style="font-size:34px;font-weight:800" class="t-teal">{{LR_PCT}} %</div><div style="font-size:13.5px;color:#c6d5e3">of nights fully lit in 19 years of hourly weather ({{LR_SHORT}} short of {{LR_N}})</div></div>
+   <div class="card rise" style="--d:.85s;padding:14px 16px"><div style="font-size:34px;font-weight:800" class="t-teal">{{E_PV}}</div><div style="font-size:13.5px;color:#c6d5e3">Wh/day from 200 Wp in December</div></div>
+  </div>
+  <div class="fn"><b>Model:</b> 1-min step, average December day from PVGIS hourly data [9], 150 Ah battery; radar detections are random (seed 42), motion {{OCC}} % of the late-night window, 2-min hold. 19-year check: hourly 2005–2023 with low-energy mode. Lamp schedule and dim levels are our design values.</div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈50 s).</span> We then simulated one full day minute by minute, with the same inputs. The top chart is the battery charge; the bottom is the lamp output. The teal line uses smart dimming; the dashed pink line is constant full brightness. Dimming cuts lamp energy by {{SAVING}} percent, so we meet the 30 percent target. More importantly, it is what makes the three-night requirement possible: with dimming the battery lasts {{AUT_DIM}} nights, without it only {{AUT_NODIM}}. So dimming is not only about saving energy; it lets us use a smaller battery. This is a model, and the prototype must confirm it.</aside>
+</section>

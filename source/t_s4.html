@@ -1,0 +1,166 @@
+<!-- ============ 15 COST ============ -->
+<section class="slide" data-ch="Ch. 4" data-label="Cost" data-c="pink">
+ <div class="kicker">Chapter 4 · Economic and ethical analysis</div>
+ <h2>Cost of one street light vs a grid connection</h2>
+ <div class="body">
+  <div class="card" style="position:absolute;left:0;top:0;width:620px;height:530px;padding:18px 22px">
+   <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-y"><use href="#i-coins"/></svg><b style="font-size:17px">One smart solar light, installed</b><span class="t-m" style="font-size:13px;margin-left:auto">indicative</span></div>
+   <svg width="576" height="460" viewBox="0 0 576 460" style="margin-top:8px">{{S15_ITEMS}}</svg>
+  </div>
+  <div class="card" style="position:absolute;left:650px;right:0;top:0;height:530px;padding:18px 22px">
+   <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-teal"><use href="#i-cable"/></svg><b style="font-size:17px">Upfront cost per light, OMR</b><span class="t-m" style="font-size:13.5px">(30 lights on a 1 km road)</span><span class="t-m" style="font-size:13px;margin-left:auto">indicative</span></div>
+   <svg width="750" height="400" viewBox="0 0 750 400" style="margin-top:8px">{{S15_BARS}}</svg>
+   <div style="font-size:16px;margin-top:4px">Once a new road needs its own cable, the solar light is <b class="t-g">cheaper upfront</b>. In a city street with an existing feeder, grid is cheaper.</div>
+  </div>
+  <div class="fn"><b>Indicative prices, Dec 2026</b> (1 USD = 0.3845 OMR): panels from US retail listings (≈ $110 per 100 W); battery between a budget pack ($146) and a premium one ($1,127), mid-grade used. Pole, installation, controller parts and all grid costs (330 OMR light, 10 OMR/m cable, 100 OMR service, 12,000 OMR/km network) are estimates until we get local quotes.</div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈45 s).</span> On to the economics. On the left is our estimate for one complete solar light: about {{SOLAR_CAPEX}} rials, where the battery and the pole are the biggest items. These are estimates; we still need supplier quotes. On the right we compare it with a grid-connected light. In a city street where a feeder already exists, the grid light is cheaper, about 430 rials. But on a new rural road the grid option needs its own cable, and if the network is one kilometre away, the cost per light rises to over a thousand rials. So the further from the grid, the stronger the case for solar.</aside>
+</section>
+
+<!-- ============ 16 SENSITIVITY ============ -->
+<section class="slide" data-ch="Ch. 4" data-label="Payback" data-c="pink">
+ <div class="kicker">Chapter 4 · Economic and ethical analysis</div>
+ <h2>When does solar pay off?</h2>
+ <div class="body">
+  <div class="card" style="position:absolute;left:0;top:0;width:640px;height:540px;padding:16px 20px">
+   <b style="font-size:17px">20-year lifecycle cost per light vs distance to the grid</b>
+   <svg width="600" height="300" viewBox="0 0 600 300" style="margin-top:6px">{{S16_LCC}}</svg>
+   <div style="font-size:14px;font-weight:700;margin-top:4px">What moves the break-even distance? <span class="t-m" style="font-weight:400">(km, each input varied alone)</span></div>
+   <svg width="600" height="150" viewBox="0 0 600 150" style="margin-top:2px">{{S16_TORN}}</svg>
+  </div>
+  <div class="card" style="position:absolute;left:666px;right:0;top:0;height:540px;padding:16px 20px">
+   <b style="font-size:17px">Payback by scenario</b> <span class="t-m" style="font-size:13.5px">· solar vs grid-tied light, 4.3 % discount rate [13], 20 years</span>
+   <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:16px">
+    <thead><tr style="color:var(--teal);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-align:left"><th style="padding:6px 6px">Scenario</th><th style="padding:6px">Extra upfront</th><th style="padding:6px">Simple</th><th style="padding:6px">Discounted</th><th style="padding:6px">20-yr NPV</th></tr></thead>
+    <tbody>{{S16_ROWS}}</tbody>
+   </table>
+   <div style="display:flex;gap:12px;margin-top:14px">
+    <div style="flex:1;border:1px solid rgba(242,100,143,.45);border-radius:12px;padding:10px 14px;font-size:14px"><b class="t-p">City street:</b> <span style="color:#c6d5e3">at 25–46 baisa/kWh the energy saved is worth less than panel cleaning. Solar is not justified on cost.</span></div>
+    <div style="flex:1;border:1px solid rgba(74,222,128,.45);border-radius:12px;padding:10px 14px;font-size:14px"><b class="t-g">Rural road:</b> <span style="color:#c6d5e3">beyond ≈ {{LBE_M}} m from the grid, solar is cheaper over its life.</span></div>
+   </div>
+  </div>
+  <div class="fn">Electricity 25 baisa/kWh, APSR 2025 government tariff [11]; high case 46 = 2017 cost-reflective summer night bulk price + distribution [12]. Discount 4.3 % = 10-year GDB yield, Nov 2025 [13]. Lamp {{E_GRID}} kWh/yr from PVGIS night hours. Maintenance (grid 8, solar with cleaning 20 OMR/yr) and battery replacement in years 8 and 16 are estimates.</div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈50 s).</span> Here we looked at the whole 20-year life, including battery replacements, using a 6 percent discount rate. The left chart shows the lifecycle cost per light: the solar line is flat, the grid line rises with distance, and they cross at about {{LBE_M}} metres. The table gives honest results. In a city street, solar costs 220 rials more and saves only a few rials a year, so it never pays back, even if electricity costs twice as much. On rural roads it is cheaper from day one and saves up to about a thousand rials per light. The tornado shows the battery price and cable cost matter most. So our recommendation is: use this design where the grid is far away.</aside>
+</section>
+
+<!-- ============ 17 ETHICS ============ -->
+<section class="slide" data-ch="Ch. 4" data-label="Ethics" data-c="pink">
+ <div class="kicker">Chapter 4 · Economic and ethical analysis</div>
+ <h2>Ethics: public safety comes before energy saving</h2>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:400px 1fr 400px;gap:18px;height:520px">
+   <div class="card" style="padding:18px 20px">
+    <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-teal"><use href="#i-doc"/></svg><b style="font-size:17px">IEEE Code of Ethics [22]</b><span class="t-m" style="font-size:13px;margin-left:auto">Part 3, 3.5.2</span></div>
+    <div style="display:flex;flex-direction:column;gap:26px;margin-top:24px;font-size:19px">
+     <div style="display:flex;gap:10px"><div class="icb" style="width:36px;height:36px"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg></div><div><b>Safety of the public first</b> <span class="t-teal" style="font-size:13px;font-weight:700">I.1</span><div class="t-m" style="font-size:15.5px">road users' safety outranks energy savings</div></div></div>
+     <div style="display:flex;gap:10px"><div class="icb" style="width:36px;height:36px"><svg class="ic" style="width:20px;height:20px"><use href="#i-check"/></svg></div><div><b>Honest, realistic claims</b> <span class="t-teal" style="font-size:13px;font-weight:700">I.5</span><div class="t-m" style="font-size:15.5px">model results are labelled as models</div></div></div>
+     <div style="display:flex;gap:10px"><div class="icb" style="width:36px;height:36px"><svg class="ic" style="width:20px;height:20px"><use href="#i-eye"/></svg></div><div><b>Respect privacy</b> <span class="t-teal" style="font-size:13px;font-weight:700">I.1</span><div class="t-m" style="font-size:15.5px">no cameras, no personal data</div></div></div>
+     <div style="display:flex;gap:10px"><div class="icb" style="width:36px;height:36px"><svg class="ic" style="width:20px;height:20px"><use href="#i-people"/></svg></div><div><b>Fair treatment</b> <span class="t-teal" style="font-size:13px;font-weight:700">II.7</span><div class="t-m" style="font-size:15.5px">rural areas get the same light quality</div></div></div>
+    </div>
+   </div>
+   <div class="card" style="padding:18px 22px;border-color:rgba(246,201,69,.5)">
+    <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-y"><use href="#i-scale"/></svg><b style="font-size:17px">Our main dilemma: dim to save, or stay bright to be safe?</b></div>
+    <svg width="560" height="170" viewBox="0 0 520 150" style="margin-top:10px">
+     <rect x="20" y="40" width="200" height="70" rx="12" fill="rgba(74,222,128,.1)" stroke="#4ade80"/><text x="120" y="70" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="700">Save energy</text><text x="120" y="92" text-anchor="middle" fill="#94abc0" font-size="13">dim to 30 % when empty</text>
+     <rect x="300" y="40" width="200" height="70" rx="12" fill="rgba(242,100,143,.1)" stroke="#f2648f"/><text x="400" y="70" text-anchor="middle" fill="#f2648f" font-size="16" font-weight="700">Keep road safe</text><text x="400" y="92" text-anchor="middle" fill="#94abc0" font-size="13">≥ 5 lux when someone is there</text>
+     <path d="M230 75h60" stroke="#f6c945" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="260" cy="75" r="14" fill="#0f2a43" stroke="#f6c945" stroke-width="2"/><text x="260" y="80" text-anchor="middle" fill="#f6c945" font-size="14" font-weight="800">vs</text>
+    </svg>
+    <div style="font-size:17px;font-weight:700;margin:10px 0 10px">How the design resolves it</div>
+    <div style="display:flex;flex-direction:column;gap:14px;font-size:17.5px;color:#c6d5e3">
+     <div>• Full brightness in busy hours: dusk–22:00 and 05:00–dawn</div>
+     <div>• Brightens as soon as motion is detected (Fig. 3.2)</div>
+     <div>• Any fault → 100 %; the light is never off at night</div>
+     <div>• Dimmed, the road still gets ≈ {{LUX_DIM}} lux, class P6 (slide 7)</div>
+    </div>
+   </div>
+   <div class="card" style="padding:18px 20px">
+    <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-p"><use href="#i-alert"/></svg><b style="font-size:17px">Issues and mitigations</b><span class="t-m" style="font-size:13px;margin-left:auto">Part 3, 3.5.1</span></div>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-top:14px;color:#c6d5e3"><div style="border-left:3px solid var(--teal);padding-left:10px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" class="t-teal">Ethical</div><div style="font-size:15px">Cheap, low-quality parts</div><div class="t-m" style="font-size:14px">→ choose reliable parts, judge by life cost</div></div><div style="border-left:3px solid var(--teal);padding-left:10px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" class="t-teal">Legal</div><div style="font-size:15px">Breaking safety or lighting rules</div><div class="t-m" style="font-size:14px">→ follow electrical and road-lighting standards</div></div><div style="border-left:3px solid var(--teal);padding-left:10px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" class="t-teal">Safety</div><div style="font-size:15px">Too little light; battery hazards</div><div class="t-m" style="font-size:14px">→ keep ≥ class P6 light, BMS protection</div></div><div style="border-left:3px solid var(--teal);padding-left:10px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" class="t-teal">Environmental</div><div style="font-size:15px">Batteries dumped in soil or water</div><div class="t-m" style="font-size:14px">→ take-back and licensed recycling</div></div><div style="border-left:3px solid var(--teal);padding-left:10px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" class="t-teal">Societal</div><div style="font-size:15px">Rural roads lit worse than cities</div><div class="t-m" style="font-size:14px">→ same light quality everywhere</div></div><div style="border-left:3px solid var(--teal);padding-left:10px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" class="t-teal">Global</div><div style="font-size:15px">Use of non-renewable materials</div><div class="t-m" style="font-size:14px">→ efficient, recyclable components</div></div></div>
+   </div>
+  </div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈45 s).</span> Our main ethical question is the trade-off between saving energy and keeping the road safe. The IEEE Code of Ethics asks engineers to put the safety, health and welfare of the public first, so dimming can never come at the cost of safety. Our design keeps full brightness in busy hours, brightens when someone is detected, and goes to full brightness on any fault. The code also asks for honest, realistic claims. That is why we label our results as simulations and mark every assumed number. And we report openly that solar does not pay back in city streets.</aside>
+</section>
+
+<!-- ============ 18 LEGAL / SUSTAINABILITY ============ -->
+<section class="slide" data-ch="Ch. 4" data-label="Standards" data-c="pink">
+ <div class="kicker">Chapter 4 · Economic and ethical analysis</div>
+ <h2>Legal, standards and sustainability</h2>
+ <div class="body">
+  <div class="card" style="position:absolute;left:0;top:0;width:760px;height:540px;padding:16px 20px">
+   <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-teal"><use href="#i-doc"/></svg><b style="font-size:17px">Standards the design must meet</b><span class="t-m" style="font-size:13px;margin-left:auto"><span class="t-teal">●</span> listed in Part 3, 3.5.3</span></div>
+   <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:16px">
+    <tbody>{{S18_STD}}</tbody>
+   </table>
+  </div>
+  <div style="position:absolute;left:784px;right:0;top:0;display:flex;flex-direction:column;gap:14px">
+   <div class="card" style="padding:14px 18px">
+    <div style="display:flex;align-items:center;gap:10px"><svg class="ic t-g"><use href="#i-recycle"/></svg><b style="font-size:16px">Battery end of life</b></div>
+    <svg width="620" height="78" viewBox="0 0 620 78" style="margin-top:6px">
+     <defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker></defs>
+     <g font-size="13.5" text-anchor="middle">
+      <rect x="0" y="14" width="130" height="50" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-opacity=".6"/><text x="65" y="36" fill="#e9f1f8" font-weight="700">Monitor health</text><text x="65" y="54" fill="#94abc0" font-size="12">via F-05 status</text>
+      <rect x="160" y="14" width="130" height="50" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-opacity=".6"/><text x="225" y="36" fill="#e9f1f8" font-weight="700">Replace</text><text x="225" y="54" fill="#94abc0" font-size="12">≈ year 8 and 16</text>
+      <rect x="320" y="14" width="130" height="50" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-opacity=".6"/><text x="385" y="36" fill="#e9f1f8" font-weight="700">Take-back</text><text x="385" y="54" fill="#94abc0" font-size="12">by the supplier</text>
+      <rect x="480" y="14" width="136" height="50" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-opacity=".6"/><text x="548" y="36" fill="#e9f1f8" font-weight="700">Licensed recycler</text><text x="548" y="54" fill="#94abc0" font-size="12">never landfill</text>
+     </g>
+     <g stroke="#4ade80" stroke-width="2" marker-end="url(#ag)"><path d="M132 39h24"/><path d="M292 39h24"/><path d="M452 39h24"/></g>
+    </svg>
+    <div class="t-m" style="font-size:13px">Oman hazardous-waste regulations, MD 18/1993 as amended [18]; we treat Li batteries as hazardous waste</div>
+   </div>
+   <div class="card" style="padding:14px 18px">
+    <b style="font-size:16px">UN Sustainable Development Goals supported</b>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">
+     <div style="background:#e5b62a;border-radius:10px;padding:10px 12px;color:#1b1400"><div style="font-size:30px;font-weight:850">7</div><div style="font-size:12.5px;font-weight:700">Affordable and clean energy</div></div>
+     <div style="background:#e8922c;border-radius:10px;padding:10px 12px;color:#1f1000"><div style="font-size:30px;font-weight:850">11</div><div style="font-size:12.5px;font-weight:700">Sustainable cities and communities</div></div>
+     <div style="background:#3f8a4a;border-radius:10px;padding:10px 12px;color:#fff"><div style="font-size:30px;font-weight:850">13</div><div style="font-size:12.5px;font-weight:700">Climate action</div></div>
+    </div>
+   </div>
+   <div class="card" style="padding:14px 18px;display:flex;gap:16px;align-items:center">
+    <div class="icb g"><svg class="ic"><use href="#i-leaf"/></svg></div>
+    <div><div style="font-size:15px"><b class="t-g">≈ {{CO2}} kg CO₂ a year</b> avoided per light vs a 40 W grid light</div><div class="t-m" style="font-size:13px">{{E_GRID}} kWh/yr × 0.49 kg CO₂/kWh, Oman grid ≈ 100 % gas [14]. Supports Vision 2040 [3].</div></div>
+   </div>
+  </div>
+ </div>
+ <aside class="notes"><span class="who">Kholod (≈45 s).</span> Legally, the light must meet several standards. The main ones are IEC 60598-2-3 for the safety of road luminaires, the road-lighting classes in CIE 115 and EN 13201, IEC 60529 for the IP65 rating, IEC 61215 and 61730 for the panel, and IEC 62619 for lithium battery safety. We still need to confirm the Omani road-lighting specification. On sustainability, the battery is the main concern, so we plan supplier take-back and licensed recycling. The project supports SDGs 7, 11 and 13, and each light avoids roughly {{CO2}} kilograms of CO2 a year. <b>Hand-off:</b> Shahad will now close with our key findings.</aside>
+</section>
+
+<!-- ============ 19 CONCLUSION ============ -->
+<section class="slide" data-ch="Closing" data-label="Conclusion" data-c="green">
+ <div class="kicker">Closing</div>
+ <h2>Conclusion and key findings</h2>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+   <div class="card rise" style="--d:.1s;padding:24px;height:330px"><div class="icb g"><svg class="ic"><use href="#i-bolt"/></svg></div><div style="font-size:46px;font-weight:850;margin-top:14px" class="t-g">{{SAVING}} %</div><div style="font-size:18px;margin-top:8px">lamp energy saved per year; December {{SAVING_DEC}} %, so the schedule needs tuning</div></div>
+   <div class="card rise" style="--d:.25s;padding:24px;height:330px"><div class="icb y"><svg class="ic"><use href="#i-bat"/></svg></div><div style="font-size:46px;font-weight:850;margin-top:14px" class="t-y">{{AUT_DIM}} nights</div><div style="font-size:18px;margin-top:8px">autonomy in December from a 150 Ah LiFePO4 battery and 200 Wp panel</div></div>
+   <div class="card rise" style="--d:.4s;padding:24px;height:330px"><div class="icb"><svg class="ic"><use href="#i-cable"/></svg></div><div style="font-size:46px;font-weight:850;margin-top:14px" class="t-teal">≈ {{LBE_M}} m</div><div style="font-size:18px;margin-top:8px">from the grid, beyond which solar is cheaper over 20 years</div></div>
+   <div class="card rise" style="--d:.55s;padding:24px;height:330px"><div class="icb p"><svg class="ic"><use href="#i-shield"/></svg></div><div style="font-size:46px;font-weight:850;margin-top:14px" class="t-p">Never off</div><div style="font-size:18px;margin-top:8px">safety-first control: full light in busy hours, on detection and on any fault</div></div>
+  </div>
+  <div class="card" style="position:absolute;left:0;right:0;top:360px;padding:22px 26px">
+   <b style="font-size:17px">Next steps</b>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px;font-size:15.5px">
+    <div style="display:flex;gap:10px"><span class="chip">1</span><span>Get local quotes for pole, installation and grid costs</span></div>
+    <div style="display:flex;gap:10px"><span class="chip">2</span><span>Build and test the small-scale prototype against FR-01 to FR-05</span></div>
+    <div style="display:flex;gap:10px"><span class="chip">3</span><span>Measure real dimming saving and battery temperature</span></div>
+    <div style="display:flex;gap:10px"><span class="chip">4</span><span>Start dimming a little before 22:00 so December also reaches 30 %</span></div>
+   </div>
+  </div>
+  <div class="fn">Model results from PVGIS weather data [9] and the inputs on slides 13–16; design values and estimates are listed on the Q&amp;A page (press Q).</div>
+ </div>
+ <aside class="notes"><span class="who">Shahad (≈45 s).</span> Thank you, Kholod. To conclude, four findings. First, smart dimming saves {{SAVING}} percent of lamp energy, above our 30 percent target. Second, that saving is what lets a 120 amp-hour battery and a 200-watt panel give {{AUT_DIM}} nights of autonomy in Oman's heat and dust. Third, solar is the right choice where the grid is more than about {{LBE_M}} metres away, but not in city streets that already have a feeder. Fourth, safety comes first: the light is never off at night. Our next steps are to confirm the inputs with real data, build the prototype, and finish the report.</aside>
+</section>
+
+<!-- ============ 20 THANK YOU ============ -->
+<section class="slide" data-ch="Closing" data-label="Thank you" data-c="green">
+ <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:60px">
+  <svg width="120" height="120" viewBox="0 0 24 24" class="fade" style="--d:.1s;stroke:#f6c945;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round"><use href="#i-lamp"/></svg>
+  <div class="rise" style="--d:.2s;font-size:110px;font-weight:850;letter-spacing:-.02em;margin-top:10px" ><span class="grad">Thank you</span></div>
+  <div class="rise" style="--d:.4s;font-size:34px;color:#c9d8e6;margin-top:6px">Questions?</div>
+  <div class="rise" style="--d:.6s;display:flex;gap:28px;margin-top:46px;font-size:18px">
+   <span><b>Shahad Al Rubkhi</b> <span class="t-m">143966</span></span><span class="t-m">·</span><span><b>Hawa Bahashwan</b> <span class="t-m">153151</span></span><span class="t-m">·</span><span><b>Kholod Al Batrani</b> <span class="t-m">146870</span></span>
+  </div>
+  <div class="t-m" style="margin-top:14px;font-size:16px">Supervisor: El Manaa Brhoumi · ECCE4010 · Team 1</div>
+ </div>
+ <aside class="notes"><span class="who">Shahad (≈15 s), then all three answer.</span> Thank you for listening. We are happy to take your questions. (Plan: Shahad routes each question. Sizing, simulation and cost → Kholod. Requirements, stakeholders and control logic → Hawa. Problem, literature and overall design → Shahad. Press Q to open the prep sheet.)</aside>
+</section>
